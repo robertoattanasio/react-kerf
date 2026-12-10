@@ -1,7 +1,7 @@
-# @robertoattanasio/kerf
+# @robertoattanasio/react-kerf
 
 Text splitting for React: characters, words and lines as plain elements, rendered on the server, ready for CSS or any animation library.
-Private package, published on GitHub Packages.
+Private package, published on GitHub Packages while it is tested. It will go public on npm as `react-kerf`: the scope goes, the API stays.
 
 ## Installation
 
@@ -15,7 +15,7 @@ The `@robertoattanasio` scope is served by GitHub Packages. Set it once per mach
 Then install it:
 
 ```sh
-npm install @robertoattanasio/kerf
+npm install @robertoattanasio/react-kerf
 ```
 
 ## Docs

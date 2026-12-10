@@ -1,4 +1,4 @@
-# @robertoattanasio/kerf
+# @robertoattanasio/react-kerf
 
 ## 0.1.0
 ### Minor Changes

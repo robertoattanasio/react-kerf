@@ -1,6 +1,6 @@
-# @robertoattanasio/kerf
+# @robertoattanasio/react-kerf
 
-Text splitting for React. Private package on GitHub Packages, tried in dev.robertoattanasio.com before it becomes public.
+Text splitting for React. Private package on GitHub Packages, tried in dev.robertoattanasio.com before it goes public on npm as `react-kerf`.
 
 ## Docs
 
