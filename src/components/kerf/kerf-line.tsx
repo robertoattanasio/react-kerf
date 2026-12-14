@@ -1,13 +1,14 @@
 import { cloneElement, Fragment } from "react";
 import type { CSSProperties, HTMLAttributes, ReactElement, RefObject } from "react";
 
-import { kerfWordListFor } from "../../helpers/kerf.js";
+import { kerfTextFor, kerfWordListFor } from "../../helpers/kerf.js";
 import { useKerfLine } from "../../hooks/use-kerf-line.js";
+import { KerfWrap } from "./kerf-wrap.js";
 import type { KerfLineProps, KerfLineRenderProps, KerfWord } from "./type.js";
 
 export const KerfLine = ({ children, render = <span /> }: KerfLineProps) => {
   const wordList = kerfWordListFor(children);
-  const { wordRef, lineList } = useKerfLine(children);
+  const { wordRef, lineList } = useKerfLine(kerfTextFor(wordList));
 
   if (!lineList) return <WordList wordList={wordList} wordRef={wordRef} />;
 
@@ -55,7 +56,11 @@ const WordList = ({ wordList, wordRef }: { wordList: KerfWord[]; wordRef: RefObj
         data-kerf="word"
         style={{ "--word": word.index } as CSSProperties}
       >
-        {word.text}
+        {word.pieceList.map((piece, index) => (
+          <KerfWrap key={index} wrapperList={piece.wrapperList}>
+            {piece.text}
+          </KerfWrap>
+        ))}
       </span>
     </Fragment>
   ));
