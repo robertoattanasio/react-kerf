@@ -1,6 +1,6 @@
 {
   "name": "@robertoattanasio/react-kerf",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Text splitting for React: characters, words and lines as plain elements, ready for CSS or any animation library.",
   "license": "UNLICENSED",
   "author": "Roberto Attanasio",
