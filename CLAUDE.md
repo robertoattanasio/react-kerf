@@ -4,21 +4,18 @@ Text splitting for React. Private package on GitHub Packages, tried in dev.rober
 
 ## Docs
 
-- [README.md](./README.md): install, links to the docs.
+- [README.md](./README.md): install, usage, the API of `Kerf.Char` and `Kerf.Line`, links to the docs.
 - [docs/](./docs/): [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
 
 ## Structure
 
 ```
+index.ts
 src/
-  index.ts
-  components/kerf/kerf.ts
-  components/kerf/kerf-char.tsx
-  components/kerf/kerf-line.tsx
-  components/kerf/kerf-wrap.tsx
-  components/kerf/type.ts
-  hooks/use-kerf-line.ts
-  helpers/kerf.ts
+  kerf.tsx          Kerf, with its parts Char and Line, and the wrapper they share
+  kerf.hook.ts      useKerfLine
+  kerf.helper.ts
+  kerf.type.ts
 ```
 
 ## Conventions

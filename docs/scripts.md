@@ -8,7 +8,7 @@
 tsc --watch --preserveWatchOutput
 ```
 
-Compiles `src` into `dist` and recompiles on every save. Use it while a site consumes the package locally.
+Compiles the sources into `dist` and recompiles on every save. Use it while a site consumes the package locally.
 
 ### `npm run build`
 
@@ -16,7 +16,7 @@ Compiles `src` into `dist` and recompiles on every save. Use it while a site con
 rm -rf dist && tsc
 ```
 
-Empties `dist` and compiles `src` into it: JavaScript, `.d.ts` declarations and source maps.
+Empties `dist` and compiles the sources into it: JavaScript, `.d.ts` declarations and source maps.
 
 ### `npm run ts:check`
 
@@ -24,7 +24,7 @@ Empties `dist` and compiles `src` into it: JavaScript, `.d.ts` declarations and 
 tsc --noEmit
 ```
 
-Type-checks `src` without writing any file.
+Type-checks the sources without writing any file.
 
 ## Release
 
