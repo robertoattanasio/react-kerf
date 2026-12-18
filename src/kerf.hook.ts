@@ -1,54 +1,99 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { flushSync } from "react-dom";
 
-export const useKerfLine = (text: string) => {
+import { kerfContainerFor, kerfLineOfFor, kerfLineOfInPlaceFor, kerfPlayFor } from "./kerf.helper.js";
+import type { KerfMeasure, KerfProps, KerfTree } from "./kerf.type.js";
+
+export const useKerfLine = ({ tree, rootRef }: { tree: KerfTree; rootRef: RefObject<HTMLElement | null> }) => {
   const wordRef = useRef<(HTMLElement | null)[]>([]);
-  const containerRef = useRef<HTMLElement | null>(null);
-  const [lineList, setLineList] = useState<number[][] | null>(null);
+  const lineRef = useRef<(HTMLElement | null)[]>([]);
+  const remeasureRef = useRef(() => {});
+  const [measure, setMeasure] = useState<KerfMeasure | null>(null);
+  const lineOf = measure?.text === tree.text ? measure.lineOf : null;
 
   useLayoutEffect(() => {
-    setLineList(null);
-  }, [text]);
+    if (lineOf) return;
+
+    setMeasure({ text: tree.text, lineOf: kerfLineOfFor(wordRef.current, tree.flowOfPiece) });
+  }, [lineOf, tree.text]);
 
   useLayoutEffect(() => {
-    if (lineList) return;
+    remeasureRef.current = () => {
+      if (!lineOf) return;
 
-    const next: number[][] = [];
-    let top: number | null = null;
+      const next = kerfLineOfInPlaceFor(lineRef.current, wordRef.current, tree.flowOfPiece);
 
-    wordRef.current.forEach((word, index) => {
-      if (!word) return;
+      if (next.length === lineOf.length && next.every((line, index) => line === lineOf[index])) return;
 
-      const wordTop = Math.round(word.getBoundingClientRect().top);
-
-      if (top === null || Math.abs(wordTop - top) > 1) next.push([]);
-
-      top = wordTop;
-      next[next.length - 1].push(index);
-    });
-
-    containerRef.current = wordRef.current[0]?.parentElement ?? null;
-    setLineList(next);
-  }, [lineList]);
+      flushSync(() => setMeasure((value) => value && { ...value, lineOf: next }));
+    };
+  });
 
   useEffect(() => {
-    const container = containerRef.current;
+    const container = kerfContainerFor(rootRef.current);
 
     if (!container) return;
 
-    let width = container.clientWidth;
+    let size = { width: container.clientWidth, height: container.clientHeight };
     const observer = new ResizeObserver(() => {
-      if (container.clientWidth === width) return;
+      if (container.clientWidth === size.width && container.clientHeight === size.height) return;
 
-      width = container.clientWidth;
-      flushSync(() => setLineList(null));
+      size = { width: container.clientWidth, height: container.clientHeight };
+      remeasureRef.current();
     });
 
     observer.observe(container);
-    document.fonts.ready.then(() => setLineList(null));
 
     return () => observer.disconnect();
+  }, [rootRef]);
+
+  useEffect(() => {
+    if (document.fonts.status === "loaded") return;
+
+    let isActive = true;
+
+    document.fonts.ready.then(() => {
+      if (isActive) remeasureRef.current();
+    });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
-  return { wordRef, lineList };
+  return { wordRef, lineRef, lineOf };
+};
+
+export const useKerfPlay = ({
+  isSplit,
+  play,
+  rootRef,
+  onPlay,
+}: {
+  isSplit: boolean;
+  play: boolean;
+  rootRef: RefObject<HTMLElement | null>;
+  onPlay: KerfProps["onPlay"];
+}) => {
+  const [isReady, setIsReady] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const isPlaying = isReady && play;
+
+  useLayoutEffect(() => {
+    if (!isSplit || isReady) return;
+
+    void document.body.offsetHeight;
+    setIsReady(true);
+  }, [isSplit, isReady]);
+
+  useLayoutEffect(() => {
+    if (!isPlaying || !rootRef.current) return;
+
+    setHasPlayed(true);
+
+    return onPlay?.(kerfPlayFor(rootRef.current));
+  }, [isPlaying, rootRef]);
+
+  return { isPlaying, isHidden: !isPlaying && !hasPlayed };
 };

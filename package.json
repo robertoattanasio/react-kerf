@@ -1,38 +1,62 @@
 {
-  "name": "@robertoattanasio/react-kerf",
-  "version": "0.2.1",
+  "name": "react-kerf",
+  "version": "0.0.0",
   "description": "Text splitting for React: characters, words and lines as plain elements, ready for CSS or any animation library.",
-  "license": "UNLICENSED",
+  "keywords": [
+    "react",
+    "text",
+    "split",
+    "split-text",
+    "animation",
+    "typography",
+    "lines",
+    "words",
+    "characters",
+    "markdown",
+    "typescript"
+  ],
+  "license": "MIT",
   "author": "Roberto Attanasio",
+  "homepage": "https://dev.robertoattanasio.com/en/react-kerf",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/react-kerf.git"
   },
+  "bugs": {
+    "url": "https://github.com/robertoattanasio/react-kerf/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
   "files": [
     "dist",
     "index.ts",
-    "src"
+    "src",
+    "docs",
+    "CHANGELOG.md"
   ],
   "workspaces": [
     "."
   ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./README.md": "./README.md",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
+  },
   "sideEffects": false,
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
     "ts:check": "tsc --noEmit",
     "dev": "tsc --watch --preserveWatchOutput",
     "build": "rm -rf dist && tsc",
+    "changeset:add": "changeset",
+    "changeset:bump": "changeset version",
     "build:release": "npm run ts:check && npm run build && npm pack && changeset publish && git push --follow-tags"
   },
   "peerDependencies": {
