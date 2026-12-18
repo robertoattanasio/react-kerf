@@ -5,18 +5,14 @@
 1. Describe the change.
 
    ```sh
-   npx changeset
+   npm run changeset:add
    ```
-
-   Asks for the bump (patch, minor, major) and a summary, and writes them in `.changeset/`.
 
 2. Apply it.
 
    ```sh
-   npx changeset version
+   npm run changeset:bump
    ```
-
-   Bumps `version` in `package.json` and adds the summary to `CHANGELOG.md`.
 
 3. Commit the new version.
 
@@ -30,8 +26,9 @@
    npm run build:release
    ```
 
-   See [scripts.md](./scripts.md#npm-run-buildrelease).
+See [scripts.md](./scripts.md) for what each script does.
 
 ## Requirements
 
-- A GitHub token with the `write:packages` scope in `~/.npmrc`.
+- Logged in to npm (`npm login`) with an account that can publish `react-kerf`.
+- The package is public: `access` is `public` in `.changeset/config.json`.

@@ -1,144 +1,84 @@
-# @robertoattanasio/react-kerf
+# React Kerf
 
-Text splitting for React: characters, words and lines as plain elements, rendered on the server, ready for CSS or any animation library.
-Private package, published on GitHub Packages while it is tested. It will go public on npm as `react-kerf`: the scope goes, the API stays.
+`react-kerf` splits a text into characters, words and lines, each one a plain `span` with its index, so you animate them with CSS or with any animation library. It keeps the elements inside the text where they are, renders on the server, and tells you when the animation can start.
+
+Package: [npmjs.com/package/react-kerf](https://www.npmjs.com/package/react-kerf)
+
+Documentation: [dev.robertoattanasio.com/en/react-kerf](https://dev.robertoattanasio.com/en/react-kerf)
 
 ## Installation
 
-The `@robertoattanasio` scope is served by GitHub Packages. Set it once per machine in `~/.npmrc`, with a GitHub token that has the `read:packages` scope:
-
-```ini
-@robertoattanasio:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=<token>
-```
-
-Then install it:
-
 ```sh
-npm install @robertoattanasio/react-kerf
+npm install react-kerf
 ```
 
-React 19.2 or later is required, with `react-dom`, as peer dependencies.
+The package expects React 19 and React DOM 19 in your project; both are peer dependencies.
 
 ## Usage
 
-`Kerf` writes only the parts, never the container: write the container and put the parts inside.
+`Kerf` writes the container you give it in `render`, and the text inside it, split:
 
 ```tsx
-import { Kerf } from "@robertoattanasio/react-kerf";
+import { Kerf } from "react-kerf";
 
-<p>
-  <Kerf.Char>Text splitting</Kerf.Char>
-</p>;
+<Kerf render={<p className="title" />}>Text splitting</Kerf>;
 ```
 
-Every part carries `data-kerf` (`char`, `word`, `line`) and its index as a custom property (`--char`, `--word`, `--line`), so a stagger is plain CSS:
+Every character carries `data-kerf="char"` and its index in `--char`, and the container gets `data-kerf-play` when the animation can start. An entrance is two CSS rules:
 
 ```css
-[data-kerf="char"] {
-  animation-delay: calc(var(--char) * 30ms);
+.title [data-kerf="char"] {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 600ms,
+    transform 600ms;
+  transition-delay: calc(var(--char) * 25ms);
+}
+
+.title[data-kerf-play] [data-kerf="char"] {
+  opacity: 1;
+  transform: none;
 }
 ```
 
-`children` is text, or elements around text, such as `A <strong>bold</strong> move` or the output of a markdown renderer. Only the text is split: each piece goes back inside clones of the elements that wrapped it, within its word.
-
-## Kerf.Char
-
-Splits a text into characters, grouped by word.
-
-```ts
-Kerf.Char(props: KerfCharProps): ReactNode
-```
-
-| Prop       | Type                                        | Required | Default    |                                        |
-| ---------- | ------------------------------------------- | -------- | ---------- | -------------------------------------- |
-| `children` | `ReactNode`                                 | yes      |            | text, or elements around text          |
-| `render`   | `ReactElement<HTMLAttributes<HTMLElement>>` |          | `<span />` | the element cloned for every character |
-
-Types: `KerfCharProps`, `KerfCharRenderProps`.
-
-### Behavior
-
-- It renders a fragment: the words, with one space between two of them.
-- A word is a `<span>` with `data-kerf="word"`, `aria-hidden`, `white-space: nowrap` and `--word`, its index.
-- A character is a clone of `render` with `data-kerf="char"`, the character as its `children`, and `--char` added to its `style`: its index in the whole text, spaces not counted.
-- Characters are graphemes, split with `Intl.Segmenter`: an emoji or a letter with a combining accent stays whole.
-- Whitespace only separates words: a run of it becomes one space, and it is dropped at the start and at the end.
-- A word that crosses the edge of an element, such as `un<em>split</em>`, stays one word.
-- A component given as `render` receives `KerfCharRenderProps`: `data-kerf`, `style` and `children`.
-- No state and no effect: the server renders the same markup.
-
-### Example
+With a JavaScript library the same moment arrives in `onPlay`, with the elements ready:
 
 ```tsx
-import { Kerf } from "@robertoattanasio/react-kerf";
-import type { KerfCharRenderProps } from "@robertoattanasio/react-kerf";
+<Kerf
+  render={<p />}
+  onPlay={({ chars }) => {
+    const tween = gsap.from(chars, { yPercent: 100, opacity: 0, stagger: 0.02 });
 
-const Title = () => {
-  return (
-    <p>
-      <Kerf.Char render={<Letter />}>Text splitting</Kerf.Char>
-    </p>
-  );
-};
-
-const Letter = ({ children, ...props }: KerfCharRenderProps) => {
-  return (
-    <span {...props} className="letter">
-      {children}
-    </span>
-  );
-};
+    return () => tween.revert();
+  }}
+>
+  Text splitting
+</Kerf>
 ```
 
-## Kerf.Line
+## API
 
-Splits a text into the lines it wraps on.
+- [Kerf](./docs/kerf.md): the component and its props
+- [Parts](./docs/parts.md): the elements Kerf writes, their attributes and their indexes
+- [Play](./docs/play.md): when the animation starts, in CSS and in JavaScript
+- [Lines](./docs/lines.md): how lines are measured, and what a resize does
+- [Children](./docs/children.md): text, elements and markdown
 
-```ts
-Kerf.Line(props: KerfLineProps): ReactNode
-```
+## Examples
 
-| Prop       | Type                                        | Required | Default    |                                   |
-| ---------- | ------------------------------------------- | -------- | ---------- | --------------------------------- |
-| `children` | `ReactNode`                                 | yes      |            | text, or elements around text     |
-| `render`   | `ReactElement<HTMLAttributes<HTMLElement>>` |          | `<span />` | the element cloned for every line |
+- [CSS](./docs/example-css.md): transitions only, no library
+- [GSAP](./docs/example-gsap.md): tweens in `onPlay`
+- [Motion](./docs/example-motion.md): `animate` in `onPlay`, `useInView` as `play`
+- [markdown-to-jsx](./docs/example-markdown-to-jsx.md): markdown through `compiler`
+- [@tanstack/markdown](./docs/example-tanstack-markdown.md): markdown through `renderMarkdownReact`
+- [react-markdown](./docs/example-react-markdown.md): markdown through its component, called as a function
 
-Types: `KerfLineProps`, `KerfLineRenderProps`.
+## Scripts
 
-### Behavior
+For the available project scripts and what they do, see [docs/scripts.md](./docs/scripts.md).
 
-- The first render, on the server too, writes the words only, with one space between two of them: lines are not known before the text is laid out.
-- A word is a `<span>` with `data-kerf="word"` and `--word`, its index. Its text is not split into characters.
-- In a layout effect, before the browser paints, the words are grouped by their top offset: each group is a line.
-- A line is a clone of `render` with `data-kerf="line"`, its words as `children`, and `display: block` and `--line`, its index, added to its `style`. Every line after the first also gets `text-indent: 0`.
-- Lines are measured again when the text changes, when the width of the container changes, and when the fonts have loaded (`document.fonts.ready`). The container is the parent element of the words.
-- Whitespace only separates words: a run of it becomes one space, and it is dropped at the start and at the end.
-- A component given as `render` receives `KerfLineRenderProps`: `data-kerf`, `style` and `children`.
+## License
 
-### Example
-
-```tsx
-import { Kerf } from "@robertoattanasio/react-kerf";
-import type { KerfLineRenderProps } from "@robertoattanasio/react-kerf";
-
-const Statement = () => {
-  return (
-    <p>
-      <Kerf.Line render={<Line />}>A long sentence that wraps on more than one line.</Kerf.Line>
-    </p>
-  );
-};
-
-const Line = ({ children, ...props }: KerfLineRenderProps) => {
-  return (
-    <span {...props} className="line">
-      {children}
-    </span>
-  );
-};
-```
-
-## Docs
-
-- [scripts.md](./docs/scripts.md), [release.md](./docs/release.md).
+[MIT](./LICENSE)
