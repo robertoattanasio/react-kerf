@@ -2,20 +2,20 @@
 
 When the animation starts. `play` is you saying it may start. Kerf first finishes its own work, the split and with `line` the measure of the lines, then says so in two forms of the same moment: an attribute for CSS, a callback for JavaScript.
 
-| You animate with     | Kerf says it with                    |
-| -------------------- | ------------------------------------ |
-| CSS                  | `data-kerf-play` on the container    |
-| a JavaScript library | `onPlay`, called with the elements   |
+| You animate with     | Kerf says it with                  |
+| -------------------- | ---------------------------------- |
+| CSS                  | `data-kerf-play` on the container  |
+| a JavaScript library | `onPlay`, called with the elements |
 
 ```ts
 onPlay(play: KerfPlay): void | (() => void)
 ```
 
-| Field   | Type            |                                         |
-| ------- | --------------- | --------------------------------------- |
-| `root`  | `HTMLElement`   | the container                           |
-| `chars` | `HTMLElement[]` | every character, in order               |
-| `words` | `HTMLElement[]` | every word, in order                    |
+| Field   | Type            |                                            |
+| ------- | --------------- | ------------------------------------------ |
+| `root`  | `HTMLElement`   | the container                              |
+| `chars` | `HTMLElement[]` | every character, in order                  |
+| `words` | `HTMLElement[]` | every word, in order                       |
 | `lines` | `HTMLElement[]` | every line, in order; empty without `line` |
 
 ## Behavior

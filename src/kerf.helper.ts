@@ -55,7 +55,8 @@ export const kerfLineListFor = (tokenList: KerfToken[], lineOf: number[]) => {
 
   tokenList.forEach((token) => {
     const last = lineList.at(-1);
-    const index = (token.type === "word" ? lineOf[token.piece] : undefined) ?? last?.index ?? kerfFirstLineFor(tokenList, lineOf);
+    const index =
+      (token.type === "word" ? lineOf[token.piece] : undefined) ?? last?.index ?? kerfFirstLineFor(tokenList, lineOf);
 
     if (last?.index === index) {
       last.tokenList.push(token);
@@ -133,7 +134,8 @@ export const kerfLineOfInPlaceFor = (
 export const kerfContainerFor = (root: HTMLElement | null) => {
   let container = root;
 
-  while (container && /^(inline|contents)/.test(getComputedStyle(container).display)) container = container.parentElement;
+  while (container && /^(inline|contents)/.test(getComputedStyle(container).display))
+    container = container.parentElement;
 
   return container;
 };
@@ -269,7 +271,10 @@ const kerfTextAdd = (flow: KerfFlow, text: string, wrapperList: KerfWrapper[], w
       word,
       piece: walk.count.piece++,
       wrapperList,
-      charList: Array.from(walk.segmenter.segment(piece), ({ segment }) => ({ index: walk.count.char++, text: segment })),
+      charList: Array.from(walk.segmenter.segment(piece), ({ segment }) => ({
+        index: walk.count.char++,
+        text: segment,
+      })),
     });
   });
 };

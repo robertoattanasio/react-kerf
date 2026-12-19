@@ -2,12 +2,12 @@
 
 The elements Kerf writes. Each one is a plain `span`, marked with `data-kerf` and numbered with a custom property, so a selector finds it and a `calc()` staggers it.
 
-| Part      | `data-kerf` | Index    | Style Kerf sets                                          |
-| --------- | ----------- | -------- | -------------------------------------------------------- |
-| container | `root`      |          | see [Play](./play.md#before-the-first-play)              |
-| line      | `line`      | `--line` | `display: block`, and `text-indent: 0` after the first   |
-| word      | `word`      | `--word` | `white-space: nowrap`                                    |
-| character | `char`      | `--char` |                                                          |
+| Part      | `data-kerf` | Index    | Style Kerf sets                                        |
+| --------- | ----------- | -------- | ------------------------------------------------------ |
+| container | `root`      |          | see [Play](./play.md#before-the-first-play)            |
+| line      | `line`      | `--line` | `display: block`, and `text-indent: 0` after the first |
+| word      | `word`      | `--word` | `white-space: nowrap`                                  |
+| character | `char`      | `--char` |                                                        |
 
 `<Kerf render={<p />}>Hi you</Kerf>` writes:
 

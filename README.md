@@ -75,10 +75,6 @@ With a JavaScript library the same moment arrives in `onPlay`, with the elements
 - [@tanstack/markdown](./docs/example-tanstack-markdown.md): markdown through `renderMarkdownReact`
 - [react-markdown](./docs/example-react-markdown.md): markdown through its component, called as a function
 
-## Scripts
-
-For the available project scripts and what they do, see [docs/scripts.md](./docs/scripts.md).
-
 ## License
 
 [MIT](./LICENSE)

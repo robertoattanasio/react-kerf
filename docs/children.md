@@ -24,10 +24,10 @@ The link is still one link and the `strong` one `strong`: the words and the char
 
 Give Kerf the elements, not the component. Most markdown libraries have a function that returns them:
 
-| Library              | Elements from                                    |
-| -------------------- | ------------------------------------------------ |
-| `@tanstack/markdown` | `renderMarkdownReact(source)`                    |
-| `markdown-to-jsx`    | `compiler(source)`                               |
+| Library              | Elements from                                          |
+| -------------------- | ------------------------------------------------------ |
+| `@tanstack/markdown` | `renderMarkdownReact(source)`                          |
+| `markdown-to-jsx`    | `compiler(source)`                                     |
 | `react-markdown`     | `Markdown({ children: source })`, called as a function |
 
 `react-markdown` has no such function, but its default component runs at once and uses no hook, so it can be called. `MarkdownAsync` and `MarkdownHooks` cannot.

@@ -3,8 +3,8 @@
 Kerf with [react-markdown](https://github.com/remarkjs/react-markdown). It has no function that returns elements, but its default component runs at once and uses no hook, so it can be called as a function.
 
 ```tsx
-import Markdown from "react-markdown";
 import { Kerf } from "react-kerf";
+import Markdown from "react-markdown";
 
 const Article = ({ source }: { source: string }) => {
   return (

@@ -6,12 +6,12 @@ Splits its children into characters and words, and into lines when `line` is set
 Kerf(props: KerfProps): ReactNode
 ```
 
-| Prop       | Type                                     | Required | Default   |                                                                 |
-| ---------- | ---------------------------------------- | -------- | --------- | --------------------------------------------------------------- |
-| `children` | `ReactNode`                              | yes      |           | text, or elements around text: see [Children](./children.md)    |
-| `render`   | `ReactElement`                           |          | `<div />` | the container: Kerf clones it and writes the parts inside it    |
-| `line`     | `boolean`                                |          | `false`   | also splits into lines, measured in the browser                 |
-| `play`     | `boolean`                                |          | `true`    | whether the animation may start: see [Play](./play.md)          |
+| Prop       | Type                                       | Required | Default   |                                                                |
+| ---------- | ------------------------------------------ | -------- | --------- | -------------------------------------------------------------- |
+| `children` | `ReactNode`                                | yes      |           | text, or elements around text: see [Children](./children.md)   |
+| `render`   | `ReactElement`                             |          | `<div />` | the container: Kerf clones it and writes the parts inside it   |
+| `line`     | `boolean`                                  |          | `false`   | also splits into lines, measured in the browser                |
+| `play`     | `boolean`                                  |          | `true`    | whether the animation may start: see [Play](./play.md)         |
 | `onPlay`   | `(play: KerfPlay) => void \| (() => void)` |          |           | called when the animation starts, with the elements to animate |
 
 Types: `KerfProps`, `KerfPlay`.
