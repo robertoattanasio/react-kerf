@@ -75,6 +75,10 @@ With a JavaScript library the same moment arrives in `onPlay`, with the elements
 - [@tanstack/markdown](./docs/example-tanstack-markdown.md): markdown through `renderMarkdownReact`
 - [react-markdown](./docs/example-react-markdown.md): markdown through its component, called as a function
 
+## Contributing
+
+See the [contributing guide](https://github.com/robertoattanasio/.github/blob/master/CONTRIBUTING.md): how to report a bug, write an issue and submit a pull request.
+
 ## License
 
 [MIT](./LICENSE)
